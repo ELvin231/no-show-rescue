@@ -1,0 +1,53 @@
+-- NoShow Rescue Database Schema
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(255) UNIQUE NOT NULL,
+  password VARCHAR(255) NOT NULL,
+  name VARCHAR(255) NOT NULL,
+  mobile VARCHAR(50) NOT NULL,
+  residence VARCHAR(255) NOT NULL,
+  role VARCHAR(50) NOT NULL DEFAULT 'patient'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS appointments (
+  id VARCHAR(50) PRIMARY KEY,
+  patient_name VARCHAR(255) NOT NULL,
+  patient_email VARCHAR(255) NOT NULL,
+  patient_mobile VARCHAR(50) NOT NULL,
+  patient_residence VARCHAR(255) NOT NULL,
+  time DATETIME NOT NULL,
+  status VARCHAR(50) NOT NULL DEFAULT 'Pending',
+  token VARCHAR(50) UNIQUE NOT NULL,
+  token_expiry DATETIME NOT NULL,
+  reminders_sent INT NOT NULL DEFAULT 0,
+  response_time_hours DOUBLE DEFAULT NULL,
+  cancel_reason TEXT DEFAULT NULL,
+  created_time DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS rules (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  reminders_count INT NOT NULL DEFAULT 2,
+  lead_times VARCHAR(50) NOT NULL DEFAULT '24,2'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS templates (
+  type VARCHAR(50) PRIMARY KEY,
+  subject VARCHAR(255) NOT NULL,
+  body TEXT NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS emails (
+  id VARCHAR(50) PRIMARY KEY,
+  to_email VARCHAR(255) NOT NULL,
+  to_name VARCHAR(255) NOT NULL,
+  subject VARCHAR(255) NOT NULL,
+  body TEXT NOT NULL,
+  sent_time DATETIME NOT NULL,
+  unread TINYINT(1) NOT NULL DEFAULT 1,
+  confirm_link TEXT NOT NULL,
+  cancel_link TEXT NOT NULL,
+  reschedule_link TEXT NOT NULL,
+  apt_id VARCHAR(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

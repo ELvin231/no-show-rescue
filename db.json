@@ -1,0 +1,72 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Dr. Sarah Jenkins",
+      "email": "admin@clinic.com",
+      "mobile": "+256 700 999000",
+      "residence": "Kampala Medical Chambers",
+      "role": "admin"
+    },
+    {
+      "id": 2,
+      "name": "Eleanor Vance",
+      "email": "patient1@demo.com",
+      "mobile": "+256 701 234567",
+      "residence": "Plot 12, Kampala Road, Kampala",
+      "role": "patient"
+    },
+    {
+      "id": 3,
+      "name": "Arthur Pendelton",
+      "email": "patient2@demo.com",
+      "mobile": "+256 772 345678",
+      "residence": "Plot 45, Lugard Avenue, Entebbe",
+      "role": "patient"
+    }
+  ],
+  "appointments": [
+    {
+      "id": 1,
+      "patient_id": 2,
+      "patient_name": "Eleanor Vance",
+      "patient_email": "patient1@demo.com",
+      "patient_mobile": "+256 701 234567",
+      "patient_residence": "Plot 12, Kampala Road, Kampala",
+      "time": "2026-06-17T10:00:00",
+      "status": "Pending",
+      "cancel_reason": null,
+      "reminders_sent": 1,
+      "response_time_hours": null,
+      "token": "tok-eleanor-1",
+      "token_expiry": "2026-06-18T10:00:00"
+    },
+    {
+      "id": 2,
+      "patient_id": 3,
+      "patient_name": "Arthur Pendelton",
+      "patient_email": "patient2@demo.com",
+      "patient_mobile": "+256 772 345678",
+      "patient_residence": "Plot 45, Lugard Avenue, Entebbe",
+      "time": "2026-06-17T14:00:00",
+      "status": "Confirmed",
+      "cancel_reason": null,
+      "reminders_sent": 2,
+      "response_time_hours": 1.5,
+      "token": "tok-arthur-2",
+      "token_expiry": "2026-06-18T14:00:00"
+    }
+  ],
+  "settings": [
+    {
+      "id": 1,
+      "reminders_count": 2,
+      "lead_time_1": 24,
+      "lead_time_2": 2,
+      "template_reminder_1_subject": "Reminder: Your appointment at NoShow Clinic is in 24 hours",
+      "template_reminder_1_body": "Hi {patient_name},\n\nThis is a friendly reminder that you have an appointment scheduled for {appointment_time}.\n\nPlease confirm your attendance by clicking below:\n[CONFIRM_LINK]\n\nIf you need to cancel, please click below:\n[CANCEL_LINK]\n\nBest regards,\nNoShow Clinic Team",
+      "template_reminder_2_subject": "Urgent Reminder: Your appointment is in 2 hours",
+      "template_reminder_2_body": "Hi {patient_name},\n\nYour appointment is coming up in 2 hours at {appointment_time}.\n\nPlease let us know if you are coming:\n[CONFIRM_LINK]\n\nIf you cannot make it, please cancel immediately to allow other patients to book:\n[CANCEL_LINK]\n\nBest regards,\nNoShow Clinic Team"
+    }
+  ]
+}

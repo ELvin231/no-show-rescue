@@ -1,0 +1,13 @@
+{
+  "name": "noshow-rescue-again",
+  "version": "1.0.0",
+  "description": "NoShow Rescue demo folder with Express server and JSON data",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.4",
+    "json-server": "^0.17.3"
+  }
+}
